@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Learning for Students</title>
+
+  <!-- ====== CSS Styling ====== -->
+  <style>
+    /* Reset some default styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0b0c10;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    /* ===== Header & Navbar ===== */
+    header {
+      background: #1f2833;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      justify-content: center;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      color: #66fcf1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa') no-repeat center/cover;
+      color: #ffffff;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 5px black;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      background: rgba(0,0,0,0.6);
+      display: inline-block;
+      padding: 10px 15px;
+      border-radius: 8px;
+    }
+
+    /* ===== Sections ===== */
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    section h2 {
+      text-align: center;
+      color: #66fcf1;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #1f2833;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .card img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    /* ===== Quiz Section ===== */
+    .quiz {
+      text-align: center;
+    }
+
+    .quiz button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #66fcf1;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #0b0c10;
+    }
+
+    .quiz button:hover {
+      background: #45a29e;
+      color: white;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #1f2833;
+      color: #c5c6c7;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header & Navbar ===== -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#planets">Planets</a></li>
+        <li><a href="#stars">Stars</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== Hero Section ===== -->
+  <section class="hero" id="home">
+    <h1>Welcome to Space Learning 🌌</h1>
+    <p>Explore the wonders of the universe and expand your knowledge!</p>
+  </section>
+
+  <!-- ===== Planets Section ===== -->
+  <section id="planets">
+    <h2>Planets of Our Solar System</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mercury_true_color.jpg" alt="Mercury">
+        <h3>Mercury</h3>
+        <p>Mercury is the smallest planet and closest to the Sun.</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg" alt="Venus">
+        <h3>Venus</h3>
+        <p>Venus has a thick atmosphere and is the hottest planet.</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg" alt="Earth">
+        <h3>Earth</h3>
+        <p>Our home planet, the only known place with life.</p>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg" alt="Mars">
+        <h3>Mars</h3>
+        <p>Mars is known as the Red Planet and may have once had water.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stars Section ===== -->
+  <section id="stars">
+    <h2>Learn About Stars</h2>
+    <p>Stars are giant spheres of hot gas that produce light and energy. Our Sun is the nearest star to Earth and the source of all life energy.</p>
+  </section>
+
+  <!-- ===== Quiz Section ===== -->
+  <section id="quiz">
+    <h2>Quick Space Quiz 🚀</h2>
+    <div class="quiz">
+      <p><strong>Q:</strong> Which planet is known as the Red Planet?</p>
+      <button onclick="checkAnswer('Mercury')">Mercury</button>
+      <button onclick="checkAnswer('Mars')">Mars</button>
+      <button onclick="checkAnswer('Venus')">Venus</button>
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>&copy; 2025 Space Learning. Made for Students ✨</p>
+  </footer>
+
+  <!-- ===== JavaScript for Quiz ===== -->
+  <script>
+    function checkAnswer(answer) {
+      let result = document.getElementById("result");
+      if (answer === "Mars") {
+        result.innerHTML = "✅ Correct! Mars is the Red Planet.";
+        result.style.color = "lightgreen";
+      } else {
+        result.innerHTML = "❌ Wrong! Try again.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>
